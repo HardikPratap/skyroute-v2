@@ -1,0 +1,95 @@
+// Travel Solution — USA business/first-class flight lead-gen
+// See PLAN.md §3. Postgres (Neon). Prices in CENTS. Cabin = Int code 1-4 everywhere.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // pooled (-pooler) endpoint for serverless runtime
+  directUrl = env("DATABASE_URL_UNPOOLED") // direct endpoint for migrations / DDL
+}
+
+model Deal {
+  id          String   @id @default(cuid())
+  fromCity    String
+  toCity      String
+  fromCode    String
+  toCode      String
+  cabin       Int      @default(3) // 1 econ, 2 prem, 3 business, 4 first
+  sampleDate  DateTime @db.Date // advertised date (date-only); cron rolls forward if past
+  imageUrl    String?
+  // dynamic (SerpApi-fed) — USD only; price in CENTS via guarded extraction (PLAN §7).
+  // price = the real fetched reference fare (shown struck-through). The advertised
+  // deal price = price * (100 - discountPct) / 100.
+  price       Int // cents; reference fare (entry.price * 100, guarded)
+  discountPct Int      @default(0) // admin-set markdown %, 0-90
+  departAt    String? // "2026-08-01 19:30" local airport time
+  arriveAt    String?
+  durationMin Int? // = entry.total_duration
+  stops       Int      @default(0)
+  airline     String? // = entry.flights[0].airline
+  airlineLogo String?
+  featured    Boolean  @default(false)
+  active      Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+
+  @@unique([fromCode, toCode, cabin])
+}
+
+model Lead {
+  id               String    @id @default(cuid())
+  name             String?
+  phone            String // E.164, validated server-side
+  email            String?
+  fromCode         String?
+  toCode           String?
+  departDate       String?
+  returnDate       String?
+  cabin            Int?
+  passengers       Int?
+  tripType         String? // round | oneway | multi
+  source           String // quote_form | callback_modal | floating_button | offers_card
+  status           String    @default("new") // new | contacted | closed
+  note             String?
+  // TCPA consent evidence (call-back only in v1)
+  consentText      String?
+  consentAt        DateTime?
+  consentIp        String? // Vercel platform IP (ipAddress(request)) — not raw x-forwarded-for
+  consentUserAgent String?
+  consentUrl       String?
+  callConsent      Boolean   @default(false)
+  smsConsent       Boolean   @default(false) // reserved, unused in v1
+  // ad attribution
+  utmSource        String?
+  utmMedium        String?
+  utmCampaign      String?
+  utmTerm          String?
+  utmContent       String?
+  gclid            String?
+  gbraid           String?
+  wbraid           String?
+  fbclid           String?
+  landingPage      String?
+  referrer         String?
+  createdAt        DateTime  @default(now())
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([phone]) // suppression check + admin dedupe lookups
+}
+
+model Suppression {
+  phone      String   @id // E.164
+  channel    String // call (sms only if SMS added later)
+  optedOutAt DateTime @default(now())
+  note       String?
+}
+
+// Key-value app config edited from the admin panel (e.g. searchDiscountPct —
+// the markdown applied to every live-searched fare).
+model Setting {
+  key   String @id
+  value String
+}
