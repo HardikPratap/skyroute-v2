@@ -1,23 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { ListChecks, Phone } from "lucide-react";
+import { ListChecks, MessageCircle } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { site } from "@/lib/site";
-import { useCallbackModal } from "./callback-context";
+import { ContactLink } from "./ContactLink";
 
 // Mirrors the SkyLux "How it Works" popup: a numbered 3-step flow with a left
-// connector line, then a call CTA. Per the site model the phone CTA opens the
-// callback card (we never dial) — so it closes this modal and opens that one.
+// connector line, then a contact CTA. The CTA opens the messaging link
+// (Messenger / Instagram DM / WhatsApp) in a new tab.
 const STEPS: { title: string; body: React.ReactNode }[] = [
   {
     title: "Get in touch with an expert",
-    body: "Complete the request form or tap the number below to speak with one of our travel experts.",
+    body: "Complete the request form or tap Contact Us below to reach one of our travel experts.",
   },
   {
     title: "Receive options",
@@ -31,12 +30,6 @@ const STEPS: { title: string; body: React.ReactNode }[] = [
 
 export function HowItWorksButton({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
-  const { open: openCallback } = useCallbackModal();
-
-  function callBack() {
-    setOpen(false);
-    openCallback("how_it_works");
-  }
 
   return (
     <>
@@ -81,13 +74,9 @@ export function HowItWorksButton({ className }: { className?: string }) {
                     {i === 0 ? (
                       <>
                         {" "}
-                        <button
-                          type="button"
-                          onClick={callBack}
-                          className="font-semibold text-gold-dark underline underline-offset-2 hover:text-ink"
-                        >
-                          {site.phone}
-                        </button>
+                        <ContactLink className="font-semibold text-gold-dark underline underline-offset-2 hover:text-ink">
+                          Contact Us
+                        </ContactLink>
                       </>
                     ) : null}
                   </p>
@@ -98,16 +87,12 @@ export function HowItWorksButton({ className }: { className?: string }) {
 
           <div className="mt-6 border-t border-black/10 pt-5 text-center">
             <p className="font-medium text-ink">
-              Need instant help? Call for a deal right now
+              Need instant help? Message us for a deal right now
             </p>
-            <button
-              type="button"
-              onClick={callBack}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-md bg-dark px-4 py-3.5 text-lg font-bold text-cream transition hover:opacity-90 active:translate-y-px"
-            >
-              <Phone className="size-5" aria-hidden />
-              {site.phone}
-            </button>
+            <ContactLink className="mt-3 flex w-full items-center justify-center gap-2 rounded-md bg-dark px-4 py-3.5 text-lg font-bold text-cream transition hover:opacity-90 active:translate-y-px">
+              <MessageCircle className="size-5" aria-hidden />
+              Contact Us
+            </ContactLink>
           </div>
         </DialogContent>
       </Dialog>

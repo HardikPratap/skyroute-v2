@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site-url";
-import { site } from "@/lib/site";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -41,10 +40,9 @@ const organizationJsonLd = {
   name: "Travel Solution",
   url: SITE_URL,
   description,
-  telephone: site.phoneE164,
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: site.phoneE164,
+    url: SITE_URL,
     contactType: "sales",
     areaServed: "US",
     availableLanguage: ["English", "Spanish"],

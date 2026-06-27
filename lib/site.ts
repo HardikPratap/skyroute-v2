@@ -1,17 +1,11 @@
 // Single source of truth for brand, contact, and navigation.
-
-const rawPhone = process.env.NEXT_PUBLIC_PHONE || "888-555-0100";
-const phoneDigits = rawPhone.replace(/\D/g, "");
-// E.164 — assume US (+1) when 10 digits
-const phoneE164 = `+${phoneDigits.length === 10 ? "1" + phoneDigits : phoneDigits}`;
+// The public "Contact Us" link (Messenger / Instagram DM / WhatsApp) is NOT
+// here — it's admin-editable at runtime; see getContactLink() in lib/settings.ts.
 
 export const site = {
   name: "Travel Solution",
   tagline: "Fly Economy & Business Class for Less",
   yearsInBusiness: 10,
-  phone: rawPhone,
-  phoneE164,
-  phoneTel: `tel:${phoneE164}`,
 } as const;
 
 export type NavItem = { label: string; href: string };

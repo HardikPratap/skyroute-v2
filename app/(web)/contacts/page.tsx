@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Phone } from "lucide-react";
-import { site } from "@/lib/site";
+import { MessageCircle } from "lucide-react";
 import { QuoteForm } from "@/components/lead/QuoteForm";
+import { getContactLink } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Contact Us — Travel Solution",
-  description: "Leave your number and a travel expert will call you back.",
+  description: "Message a travel expert or leave your details for a callback.",
   alternates: { canonical: "/contacts" },
 };
 
-export default function ContactsPage() {
+export default async function ContactsPage() {
+  const contactUrl = await getContactLink();
   return (
     <div className="bg-cream">
       <div className="mx-auto max-w-xl px-4 py-16">
@@ -17,16 +18,18 @@ export default function ContactsPage() {
           Contact a travel expert
         </h1>
         <p className="mt-2 text-muted-ink">
-          Leave your number below and we&apos;ll call you back, or reach us
-          directly 24/7.
+          Message us directly 24/7, or leave your details below and we&apos;ll
+          reach out.
         </p>
 
         <a
-          href={site.phoneTel}
+          href={contactUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-5 inline-flex items-center gap-2 rounded-md bg-dark px-5 py-3 font-semibold text-cream hover:opacity-90"
         >
-          <Phone className="size-4" aria-hidden />
-          {site.phone}
+          <MessageCircle className="size-4" aria-hidden />
+          Contact Us
         </a>
 
         <div className="mt-6 rounded-lg border border-black/10 bg-white p-6">

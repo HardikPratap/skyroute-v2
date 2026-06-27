@@ -14,7 +14,6 @@ import { getAttribution } from "@/lib/attribution";
 import { CALL_CONSENT_TEXT } from "@/lib/consent-text";
 import { normalizeUsPhone } from "@/lib/phone";
 import { trackLead } from "@/lib/analytics";
-import { site } from "@/lib/site";
 import type { QuotePrefill } from "./QuoteForm";
 
 type Status = "idle" | "submitting" | "ok" | "error";
@@ -126,9 +125,7 @@ export function DestinationOfferForm({ prefill }: { prefill?: QuotePrefill }) {
           Thank You for Your Request
         </p>
         <p className="text-sm text-muted-ink">
-          Please expect a call from{" "}
-          <span className="font-bold text-ink">{site.phone}</span> within the
-          next few minutes.
+          A travel expert will reach out shortly with your options.
         </p>
       </div>
     );

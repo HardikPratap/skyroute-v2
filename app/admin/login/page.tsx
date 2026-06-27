@@ -42,10 +42,10 @@ export default function AdminLoginPage() {
         <p className="mt-1 text-sm text-muted-ink">Travel Solution</p>
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           <div className="space-y-1.5">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">Email or username</Label>
             <Input
               id="email"
-              type="email"
+              type="text"
               autoComplete="username"
               required
               value={email}

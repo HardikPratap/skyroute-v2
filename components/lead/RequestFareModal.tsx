@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { site } from "@/lib/site";
+import { ContactLink } from "./ContactLink";
 import { type QuotePrefill } from "./QuoteForm";
 import { DestinationOfferForm } from "./DestinationOfferForm";
 import { AgentVideo } from "./AgentVideo";
@@ -83,9 +83,9 @@ export function RequestFareModal({
                   </span>
                 </span>
                 <div className="leading-tight">
-                  <span className="block text-xl font-extrabold tracking-tight">
-                    {site.phone}
-                  </span>
+                  <ContactLink className="block text-xl font-extrabold tracking-tight hover:underline">
+                    Contact Us
+                  </ContactLink>
                   <span className="text-xs font-medium">
                     Your Discount ID{" "}
                     <strong className="rounded bg-white/90 px-1.5 py-0.5 text-ink">

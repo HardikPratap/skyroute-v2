@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
 
 export default function NotFound() {
   return (
@@ -18,10 +17,10 @@ export default function NotFound() {
         Back to home
       </Link>
       <p className="mt-4 text-sm text-muted-ink">
-        Or call a travel expert:{" "}
-        <a href={site.phoneTel} className="font-semibold text-danger hover:underline">
-          {site.phone}
-        </a>
+        Or{" "}
+        <Link href="/contacts" className="font-semibold text-danger hover:underline">
+          contact a travel expert
+        </Link>
       </p>
     </main>
   );

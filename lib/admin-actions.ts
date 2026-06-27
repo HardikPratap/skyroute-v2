@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { clampPct } from "@/lib/deals-seed";
-import { setSearchDiscountPct } from "@/lib/settings";
+import { setSearchDiscountPct, setContactLink, isValidContactUrl } from "@/lib/settings";
 
 const STATUSES = ["new", "contacted", "closed"] as const;
 
@@ -61,6 +61,19 @@ export async function updateDealAction(formData: FormData) {
   revalidatePath("/offers");
   revalidatePath("/admin/deals");
   revalidatePath("/");
+}
+
+/**
+ * Update the public "Contact Us" link (Messenger / Instagram DM / WhatsApp).
+ * Revalidates the whole site since the CTA appears in the shared layout.
+ */
+export async function setContactLinkAction(formData: FormData) {
+  await assertAdmin();
+  const url = String(formData.get("url") ?? "").trim();
+  if (!isValidContactUrl(url)) throw new Error("invalid input");
+  await setContactLink(url);
+  revalidatePath("/", "layout");
+  revalidatePath("/admin/settings");
 }
 
 /**

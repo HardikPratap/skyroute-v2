@@ -1,10 +1,9 @@
-import { Phone } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { SearchWidget } from "@/components/flight/SearchWidget";
 import { AirlineLogos } from "./AirlineLogos";
 import { HeroVideo } from "./HeroVideo";
-import { CallNow } from "@/components/lead/CallNow";
+import { ContactLink } from "@/components/lead/ContactLink";
 import { HowItWorksButton } from "@/components/lead/HowItWorksButton";
-import { site } from "@/lib/site";
 
 // Tiny staggered fade-up on mount. Reduced-motion zeroes the duration globally,
 // so it just appears. Distances are tiny (slide-in-from-bottom-3) so it reads
@@ -45,11 +44,11 @@ export function Hero() {
         >
           <HowItWorksButton />
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-cream/85">
-            <span>Prefer to talk now?</span>
-            <CallNow className="inline-flex items-center gap-1.5 font-semibold text-cream underline-offset-4 hover:underline">
-              <Phone className="size-4" aria-hidden />
-              {site.phone}
-            </CallNow>
+            <span>Prefer to message us now?</span>
+            <ContactLink className="inline-flex items-center gap-1.5 font-semibold text-cream underline-offset-4 hover:underline">
+              <MessageCircle className="size-4" aria-hidden />
+              Contact Us
+            </ContactLink>
           </p>
         </div>
       </div>

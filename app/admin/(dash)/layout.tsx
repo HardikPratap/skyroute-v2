@@ -27,6 +27,9 @@ export default async function AdminDashLayout({
               <Link href="/admin/deals" className="hover:text-ink">
                 Deals
               </Link>
+              <Link href="/admin/settings" className="hover:text-ink">
+                Settings
+              </Link>
             </nav>
           </div>
           <LogoutButton />

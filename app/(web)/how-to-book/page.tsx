@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search, PhoneCall, ListChecks, Plane } from "lucide-react";
-import { CallNow } from "@/components/lead/CallNow";
+import { Search, PhoneCall, ListChecks, Plane, MessageCircle } from "lucide-react";
+import { ContactLink } from "@/components/lead/ContactLink";
 
 export const metadata: Metadata = {
   title: "How It Works — Travel Solution",
@@ -65,10 +65,10 @@ export default function HowItWorksPage() {
         </ol>
 
         <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <CallNow className="inline-flex items-center justify-center gap-2 rounded-md bg-dark px-6 py-3 font-bold text-cream transition hover:opacity-90">
-            <PhoneCall className="size-4" aria-hidden />
-            Request a free callback
-          </CallNow>
+          <ContactLink className="inline-flex items-center justify-center gap-2 rounded-md bg-dark px-6 py-3 font-bold text-cream transition hover:opacity-90">
+            <MessageCircle className="size-4" aria-hidden />
+            Contact Us
+          </ContactLink>
           <Link
             href="/offers"
             className="inline-flex items-center justify-center rounded-md px-6 py-3 font-bold text-ink ring-1 ring-black/15 transition hover:bg-white"

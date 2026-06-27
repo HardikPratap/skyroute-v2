@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { site, footerColumns, legalLinks } from "@/lib/site";
+import { getContactLink } from "@/lib/settings";
 
-export function Footer() {
+export async function Footer() {
   const year = new Date().getFullYear();
+  const contactUrl = await getContactLink();
 
   return (
     <footer className="mt-auto bg-dark text-cream/80">
@@ -12,11 +14,13 @@ export function Footer() {
           <p className="font-serif text-lg font-bold text-cream">{site.name}</p>
           <p className="mt-2 text-sm">{site.tagline}</p>
           <a
-            href={site.phoneTel}
+            href={contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-4 inline-flex items-center gap-2 font-semibold text-gold hover:underline"
           >
-            <Phone className="size-4" aria-hidden />
-            {site.phone}
+            <MessageCircle className="size-4" aria-hidden />
+            Contact Us
           </a>
         </div>
 
@@ -55,8 +59,8 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-4 text-xs text-cream/60">
-          © {year} {site.name}. Fares are indicative and confirmed by phone. Not
-          affiliated with any airline.
+          © {year} {site.name}. Fares are indicative and confirmed with an
+          expert. Not affiliated with any airline.
         </div>
       </div>
     </footer>

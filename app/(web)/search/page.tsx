@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, Star, Headset } from "lucide-react";
+import { MessageCircle, Star, Headset } from "lucide-react";
 import { findAirport } from "@/lib/airports";
 import { cabinLabel } from "@/lib/format";
-import { site, searchStats } from "@/lib/site";
+import { searchStats } from "@/lib/site";
 import { QuoteForm } from "@/components/lead/QuoteForm";
 import { ModifySearch } from "@/components/flight/ModifySearch";
 import { CabinShowcase } from "@/components/flight/CabinShowcase";
 import { FareFinder } from "@/components/flight/FareFinder";
-import { CallNow } from "@/components/lead/CallNow";
+import { ContactLink } from "@/components/lead/ContactLink";
 
 export const metadata: Metadata = {
   title: "Your unpublished fare — Travel Solution",
@@ -180,15 +180,15 @@ export default async function SearchPage({
           </div>
 
 
-          {/* call CTAs — both open the callback card */}
+          {/* contact CTAs — both open the messaging link */}
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <CallNow className="inline-flex items-center justify-center gap-2 rounded-md bg-dark px-6 py-3 font-bold text-cream transition hover:opacity-90">
-              <Phone className="size-4" aria-hidden />
-              {site.phone}
-            </CallNow>
-            <CallNow className="inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 font-bold text-ink ring-1 ring-black/15 transition hover:bg-cream">
-              Request a Call-Back
-            </CallNow>
+            <ContactLink className="inline-flex items-center justify-center gap-2 rounded-md bg-dark px-6 py-3 font-bold text-cream transition hover:opacity-90">
+              <MessageCircle className="size-4" aria-hidden />
+              Contact Us
+            </ContactLink>
+            <ContactLink className="inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 font-bold text-ink ring-1 ring-black/15 transition hover:bg-cream">
+              Message an Expert
+            </ContactLink>
           </div>
         </div>
 
@@ -201,9 +201,9 @@ export default async function SearchPage({
                 <Headset className="size-6" aria-hidden />
               </span>
               <div className="leading-tight">
-                <CallNow className="block text-2xl font-extrabold tracking-tight hover:underline">
-                  {site.phone}
-                </CallNow>
+                <ContactLink className="block text-2xl font-extrabold tracking-tight hover:underline">
+                  Contact Us
+                </ContactLink>
                 <span className="text-xs font-medium">
                   Your Discount ID{" "}
                   <strong className="rounded bg-white/90 px-1.5 py-0.5 text-ink">

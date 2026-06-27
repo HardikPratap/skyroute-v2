@@ -1,21 +1,23 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CookieBanner } from "@/components/layout/CookieBanner";
-import { CallbackProvider } from "@/components/lead/callback-context";
+import { ContactProvider } from "@/components/lead/contact-context";
 import { FloatingCallButton } from "@/components/lead/FloatingCallButton";
 import { AttributionCapture } from "@/components/lead/AttributionCapture";
 import { Analytics } from "@/components/analytics/Analytics";
+import { getContactLink } from "@/lib/settings";
 
-export default function WebLayout({
+export default async function WebLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const contactUrl = await getContactLink();
   return (
     <>
       <Analytics />
       <AttributionCapture />
-      <CallbackProvider>
+      <ContactProvider url={contactUrl}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-dark focus:px-4 focus:py-2 focus:font-semibold focus:text-cream"
@@ -29,7 +31,7 @@ export default function WebLayout({
         <Footer />
         <FloatingCallButton />
         <CookieBanner />
-      </CallbackProvider>
+      </ContactProvider>
     </>
   );
 }
