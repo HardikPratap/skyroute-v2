@@ -15,7 +15,7 @@ export default async function AdminDashLayout({
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-6">
             <Link href="/admin" className="font-serif text-sm font-bold text-ink">
-              Travel Solution · Admin
+              SkyRoute · Admin
             </Link>
             <nav className="flex gap-4 text-sm text-muted-ink">
               <Link href="/admin" className="hover:text-ink">

@@ -11,7 +11,7 @@ import { FareFinder } from "@/components/flight/FareFinder";
 import { ContactLink } from "@/components/lead/ContactLink";
 
 export const metadata: Metadata = {
-  title: "Your unpublished fare — Travel Solution",
+  title: "Your unpublished fare — SkyRoute",
   robots: { index: false, follow: true },
 };
 

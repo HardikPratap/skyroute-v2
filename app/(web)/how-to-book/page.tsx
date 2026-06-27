@@ -4,7 +4,7 @@ import { Search, PhoneCall, ListChecks, Plane, MessageCircle } from "lucide-reac
 import { ContactLink } from "@/components/lead/ContactLink";
 
 export const metadata: Metadata = {
-  title: "How It Works — Travel Solution",
+  title: "How It Works — SkyRoute",
   description:
     "Tell us your trip, an expert calls you back with unpublished economy & business class fares, you pick on the call, and book by phone. Real people, no booking engines.",
   alternates: { canonical: "/how-to-book" },

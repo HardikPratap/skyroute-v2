@@ -3,7 +3,7 @@ import { DealCard } from "@/components/flight/DealCard";
 import { getDeals } from "@/lib/deals";
 
 export const metadata = {
-  title: "Economy & Business Class Offers — Travel Solution",
+  title: "Economy & Business Class Offers — SkyRoute",
   alternates: { canonical: "/offers" },
 };
 export const runtime = "nodejs";

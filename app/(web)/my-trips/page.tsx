@@ -1,6 +1,6 @@
 import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
 
-export const metadata = { title: "My Trips — Travel Solution", robots: { index: false, follow: true } };
+export const metadata = { title: "My Trips — SkyRoute", robots: { index: false, follow: true } };
 
 export default function Page() {
   return (

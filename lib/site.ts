@@ -3,7 +3,7 @@
 // here — it's admin-editable at runtime; see getContactLink() in lib/settings.ts.
 
 export const site = {
-  name: "Travel Solution",
+  name: "SkyRoute",
   tagline: "Fly Economy & Business Class for Less",
   yearsInBusiness: 10,
 } as const;

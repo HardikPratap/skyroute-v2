@@ -4,7 +4,7 @@ import { QuoteForm } from "@/components/lead/QuoteForm";
 import { getContactLink } from "@/lib/settings";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Travel Solution",
+  title: "Contact Us — SkyRoute",
   description: "Message a travel expert or leave your details for a callback.",
   alternates: { canonical: "/contacts" },
 };

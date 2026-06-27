@@ -4,8 +4,8 @@ import { LegalLayout, LegalSection } from "@/components/legal/LegalLayout";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Travel Solution",
-  description: "How Travel Solution collects, uses, shares, and protects your information.",
+  title: "Privacy Policy — SkyRoute",
+  description: "How SkyRoute collects, uses, shares, and protects your information.",
   alternates: { canonical: "/privacy" },
 };
 

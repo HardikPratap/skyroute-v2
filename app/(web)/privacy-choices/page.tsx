@@ -4,7 +4,7 @@ import { LegalLayout, LegalSection } from "@/components/legal/LegalLayout";
 import { ConsentChoices } from "@/components/analytics/ConsentChoices";
 
 export const metadata: Metadata = {
-  title: "Your Privacy Choices — Travel Solution",
+  title: "Your Privacy Choices — SkyRoute",
   description: "Manage analytics and advertising consent. Do Not Sell or Share. GPC honored.",
   alternates: { canonical: "/privacy-choices" },
 };

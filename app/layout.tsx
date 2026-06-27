@@ -16,7 +16,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const title = "Travel Solution — Economy & Business Class Flights for Less";
+const title = "SkyRoute — Economy & Business Class Flights for Less";
 const description =
   "Save up to 40% on economy & business class flights. Get a free quote — our travel experts call you back.";
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description,
   openGraph: {
     type: "website",
-    siteName: "Travel Solution",
+    siteName: "SkyRoute",
     url: SITE_URL,
     title,
     description,
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Travel Solution",
+  name: "SkyRoute",
   url: SITE_URL,
   description,
   contactPoint: {

@@ -4,8 +4,8 @@ import { LegalLayout, LegalSection } from "@/components/legal/LegalLayout";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Travel Solution",
-  description: "The terms governing your use of the Travel Solution website.",
+  title: "Terms of Service — SkyRoute",
+  description: "The terms governing your use of the SkyRoute website.",
   alternates: { canonical: "/terms" },
 };
 

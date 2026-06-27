@@ -7,7 +7,7 @@ import {
 
 const FAQS = [
   {
-    q: "What exactly is Travel Solution, and what type of agency are you?",
+    q: "What exactly is SkyRoute, and what type of agency are you?",
     a: "We're an independent travel agency specializing in heavily discounted economy and business class airfare. We negotiate private, unpublished fares and pass the savings to you — booking is completed by phone with a dedicated expert.",
   },
   {
